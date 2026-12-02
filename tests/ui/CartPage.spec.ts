@@ -41,7 +41,7 @@ test.describe('Test Case 13: Verify Product quantity in Cart', () => {
         await expect(page).toHaveURL(Url.PRODUCT_DETAIL_PAGE_1);
         await productDetailsPage.fillQuantityInput('4');
         await productDetailsPage.clickAddToCartBtn();
-        await productDetailsPage.clickViewCart();
+        await productDetailsPage.clickViewCartBtn();
         await expect(cartPage.getCartProduct('1')).toBeVisible();
         await expect(cartPage.getCartQuantity('1')).toHaveText(TestData.QUANTITY);
     })

@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "../base/BasePage";
-import { TestData } from "../../constants/TestData";
+import { TestData } from "../constants/TestData";
 
 export class ProductDetailsPage extends BasePage {
 
@@ -40,9 +40,9 @@ export class ProductDetailsPage extends BasePage {
         return this.page.locator('.btn.cart');
     }
 
-    private viewCartBtn(): Locator {
-        return this.page.getByText('View Cart');
-    }
+    // private viewCartBtn(): Locator {
+    //     return this.page.getByText('View Cart');
+    // }
 
     private writeReviewHeading(): Locator {
         return this.page.locator('a[href="#reviews"]');
@@ -111,9 +111,9 @@ export class ProductDetailsPage extends BasePage {
         await this.addToCartBtn().click();
     }
 
-    async clickViewCart() {
-        await this.viewCartBtn().click();
-    }
+    // async clickViewCart() {
+    //     await this.viewCartBtn().click();
+    // }
 
     async submitReview() {
         await this.nameField().fill(TestData.USERNAME);

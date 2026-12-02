@@ -27,9 +27,9 @@ export class SearchResultPage extends BasePage {
         return this.page.locator('.single-products').all();
     }
 
-    private continueShoppingBtn(): Locator {
-        return this.page.getByText('Continue Shopping');
-    }
+    // private continueShoppingBtn(): Locator {
+    //     return this.page.getByText('Continue Shopping');
+    // }
 
 
     public getSearchedProductsHeading(): Locator {
@@ -40,9 +40,9 @@ export class SearchResultPage extends BasePage {
         return this.productsContainer();
     }
 
-    async clickContinueShoppingBtn() {
-        await this.continueShoppingBtn().click();
-    }
+    // async clickContinueShoppingBtn() {
+    //     await this.continueShoppingBtn().click();
+    // }
 
 
     async clickViewProduct() {

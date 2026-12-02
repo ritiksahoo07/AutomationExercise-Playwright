@@ -25,7 +25,7 @@ test.describe('Test Case 14: Place Order: Register while Checkout', () => {
         await checkoutPage.fillCommentAndPlaceOrder();
         await paymentPage.submitPayment();
         await expect(paymentDonePage.getSuccessMessage()).toBeVisible();
-        await paymentDonePage.clickDeleteAccount();
+        await paymentDonePage.clickDeleteAccountBtn();
         await expect(deleteAccountPage.getAccountDeletedHeading()).toBeVisible();
         await deleteAccountPage.clickContinueBtn();
     })
@@ -51,7 +51,7 @@ test.describe('Test Case 15: Place Order: Register before Checkout', () => {
         await checkoutPage.fillCommentAndPlaceOrder();
         await paymentPage.submitPayment();
         await expect(paymentDonePage.getSuccessMessage()).toBeVisible();
-        await paymentDonePage.clickDeleteAccount();
+        await paymentDonePage.clickDeleteAccountBtn();
         await expect(deleteAccountPage.getAccountDeletedHeading()).toBeVisible();
         await deleteAccountPage.clickContinueBtn();
     })
@@ -74,7 +74,7 @@ test.describe('Test Case 16: Place Order: Login before Checkout', () => {
         await checkoutPage.fillCommentAndPlaceOrder();
         await paymentPage.submitPayment();
         await expect(paymentDonePage.getSuccessMessage()).toBeVisible();
-        await paymentDonePage.clickDeleteAccount();
+        await paymentDonePage.clickDeleteAccountBtn();
         await expect(deleteAccountPage.getAccountDeletedHeading()).toBeVisible();
         await deleteAccountPage.clickContinueBtn();
     })
