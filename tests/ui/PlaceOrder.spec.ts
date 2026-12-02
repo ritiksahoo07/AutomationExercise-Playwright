@@ -1,6 +1,6 @@
-import { LoginCredentials, TestData } from "../constants/TestData";
-import { Url } from "../constants/Urls";
-import { expect, test } from "../fixtures/Fixtures"
+import { LoginCredentials, TestData } from "../../constants/TestData";
+import { Url } from "../../constants/Urls";
+import { expect, test } from "../../fixtures/Fixtures"
 
 test.describe('Test Case 14: Place Order: Register while Checkout', () => {
 

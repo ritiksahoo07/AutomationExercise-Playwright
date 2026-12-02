@@ -1,5 +1,5 @@
-import { Url } from "../constants/Urls";
-import { expect, test } from "../fixtures/Fixtures"
+import { Url } from "../../constants/Urls";
+import { expect, test } from "../../fixtures/Fixtures"
 
 test.describe('Test Case 7: Verify Test Cases Page', () => {
     

@@ -1,11 +1,12 @@
 export const TestData = {
     USERNAME: "sahu sh",
-    EMAIL: "ahkieewwypqr.ahu00@gmail.com",
+    EMAIL: "ahkieewwypqr.ah@gmail.com",
     PASSWORD: "airhwqeeervvkuy2945",
     FIRST_NAME: "tik",
     LAST_NAME: "hoo",
     COMPANY: "abc co",
     ADDRESS: "Bbc",
+    ADDRESS2: "tttt",
     STATE: "Odi",
     CITY: "Bb",
     ZIPCODE: "873",
@@ -40,3 +41,23 @@ export const LoginCredentials = {
     LOGIN_PASSWORD: "UserValid",
     LOGIN_USERNAME: "sahoo"
 }
+
+export const UpdatedUserData = {
+    USERNAME: "updated user",
+    EMAIL: TestData.EMAIL,
+    PASSWORD: TestData.PASSWORD,
+    TITLE: "Mrs",
+    DAY: "15",
+    MONTH: "6",
+    YEAR: "2002",
+    FIRST_NAME: "UpdatedFirst",
+    LAST_NAME: "UpdatedLast",
+    COMPANY: "Updated Company",
+    ADDRESS: "Updated Address 1",
+    ADDRESS2: "Updated Address 2",
+    COUNTRY: "Canada",
+    ZIPCODE: "56001",
+    STATE: "Ontario",
+    CITY: "Toronto",
+    MOBILE_NUMBER: "9876543210"
+};

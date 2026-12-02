@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures/Fixtures"
+import { expect, test } from "../../fixtures/Fixtures"
 
 test.describe('Test Case 22: Add to cart from Recommended items', () => {
     

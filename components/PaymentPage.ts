@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "../base/BasePage";
-import { PaymentData } from "../constants/TestData";
+import { PaymentData } from "../../constants/TestData";
 
 export class PaymentPage extends BasePage {
 

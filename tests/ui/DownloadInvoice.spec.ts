@@ -1,7 +1,7 @@
-import { FilePath } from "../constants/FilePaths";
-import { TestData } from "../constants/TestData";
-import { Url } from "../constants/Urls";
-import { expect, test } from "../fixtures/Fixtures"
+import { FilePath } from "../../constants/FilePaths";
+import { TestData } from "../../constants/TestData";
+import { Url } from "../../constants/Urls";
+import { expect, test } from "../../fixtures/Fixtures"
 import * as fs from 'fs'
 
 test.describe('Test Case 24: Download Invoice after purchase order', () => {

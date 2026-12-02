@@ -1,6 +1,6 @@
-import { TestData } from "../constants/TestData";
-import { Url } from "../constants/Urls";
-import { expect, test } from "../fixtures/Fixtures"
+import { TestData } from "../../constants/TestData";
+import { Url } from "../../constants/Urls";
+import { expect, test } from "../../fixtures/Fixtures"
 
 test.describe('Test Case 8: Verify All Products and product detail page', () => {
 

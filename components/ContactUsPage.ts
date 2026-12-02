@@ -1,7 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "../base/BasePage";
-import { FilePath } from "../constants/FilePaths";
-import { TestData } from "../constants/TestData";
+import { FilePath } from "../../constants/FilePaths";
+import { TestData } from "../../constants/TestData";
 
 export class ContactUsPage extends BasePage {
 
