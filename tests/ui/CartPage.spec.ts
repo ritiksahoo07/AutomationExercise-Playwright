@@ -35,9 +35,10 @@ test.describe('Test Case 12: Add Products in Cart', () => {
 
 test.describe('Test Case 13: Verify Product quantity in Cart', () => {
     
-    test('Verify product quantity in cart', async ({ homePage, cartPage, productDetailsPage, page }) => {
+    test('Verify product quantity in cart', async ({ homePage, cartPage, productDetailsPage, adHandler, page }) => {
         await expect(page).toHaveURL(Url.HOME_PAGE);
         await homePage.clickViewProductBtn();
+        await adHandler.closeAdIfPresent();
         await expect(page).toHaveURL(Url.PRODUCT_DETAIL_PAGE_1);
         await productDetailsPage.fillQuantityInput('4');
         await productDetailsPage.clickAddToCartBtn();

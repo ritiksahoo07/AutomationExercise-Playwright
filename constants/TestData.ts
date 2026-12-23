@@ -39,7 +39,7 @@ export const PaymentData = {
 export const LoginCredentials = {
     LOGIN_EMAIL: "sahu.rit@gmail.com",
     LOGIN_PASSWORD: "UserValid",
-    LOGIN_USERNAME: "sahoo"
+    LOGIN_USERNAME: "tik hoo"
 }
 
 export const UpdatedUserData = {
@@ -60,4 +60,8 @@ export const UpdatedUserData = {
     STATE: "Ontario",
     CITY: "Toronto",
     MOBILE_NUMBER: "9876543210"
-};
+}
+
+export const generateUniqueEmail = () => {
+    return `testuser${Date.now()}@example.com`;
+}

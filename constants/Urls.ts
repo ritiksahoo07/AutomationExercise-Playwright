@@ -12,4 +12,5 @@ export const Url = {
     MEN_TSHIRTS_CATEGORY_PAGE: "https://automationexercise.com/category_products/3",
     BRAND_PAGE_POLO: "https://automationexercise.com/brand_products/Polo",
     BRAND_PAGE_BIBA: "https://automationexercise.com/brand_products/Biba",
+    PAYMENT_PAGE: "https://automationexercise.com/payment"
 };

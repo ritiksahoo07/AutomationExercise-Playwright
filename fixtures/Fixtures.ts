@@ -15,6 +15,7 @@ import { ContactUsPage } from "../components/ContactUsPage";
 import { PaymentDonePage } from "../components/PaymentDonePage";
 import { CategoryPage } from "../components/CategoryPage";
 import { BrandPage } from "../components/BrandPage";
+import { AdHandler } from "../utils/AdHandler";
 
 type myFixture = {
     homePage: HomePage;
@@ -32,6 +33,7 @@ type myFixture = {
     paymentDonePage: PaymentDonePage;
     categoryPage: CategoryPage;
     brandPage: BrandPage;
+    adHandler: AdHandler;
 }
 
 export const test = base.extend<myFixture> ({
@@ -110,6 +112,11 @@ export const test = base.extend<myFixture> ({
     brandPage: async ({ page }, use) => {
         const brandPage = new BrandPage(page);
         await use(brandPage);
+    },
+
+    adHandler: async ({ page }, use) => {
+        const adHandler = new AdHandler(page);
+        await use(adHandler);
     }
 })
 

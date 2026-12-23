@@ -30,7 +30,7 @@ export class ProductsPage extends BasePage {
     }
 
     private productCard(productId: string): Locator {
-        return this.page.locator(`.single-products:has([data-product-id="${productId}"])`);
+        return this.productsContainer().locator(`.single-products:has([data-product-id="${productId}"])`);
     }
 
     private brandsBlock(): Locator {

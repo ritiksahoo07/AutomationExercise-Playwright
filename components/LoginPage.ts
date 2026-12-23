@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "../base/BasePage";
-import { InvalidData, LoginCredentials, TestData } from "../constants/TestData";
+import { generateUniqueEmail, InvalidData, LoginCredentials, TestData } from "../constants/TestData";
 
 export class LoginPage extends BasePage {
 
@@ -67,9 +67,9 @@ export class LoginPage extends BasePage {
     }
 
 
-    async submitValidLoginForm() {
-        await this.loginEmail().fill(LoginCredentials.LOGIN_EMAIL);
-        await this.loginPassword().fill(LoginCredentials.LOGIN_PASSWORD);
+    async submitValidLoginForm(email: string, password: string) {
+        await this.loginEmail().fill(email);
+        await this.loginPassword().fill(password);
         await this.loginBtn().click();
     }
 
@@ -79,9 +79,9 @@ export class LoginPage extends BasePage {
         await this.loginBtn().click();
     }
 
-    async submitSignupForm() {
+    async submitSignupForm(email: string = generateUniqueEmail()) {
         await this.signupName().fill(TestData.USERNAME);
-        await this.signupEmail().fill(TestData.EMAIL);
+        await this.signupEmail().fill(email);
         await this.signupBtn().click();
     }
 }

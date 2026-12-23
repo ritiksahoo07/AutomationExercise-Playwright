@@ -34,7 +34,7 @@ test.describe('Test Case 14: Place Order: Register while Checkout', () => {
 test.describe('Test Case 15: Place Order: Register before Checkout', () => {
 
     test('Register before checkout', async ({ homePage, loginPage, signupPage,
-        accountCreatedPage, cartPage, checkoutPage, paymentPage, paymentDonePage, deleteAccountPage, page }) => {
+        accountCreatedPage, cartPage, checkoutPage, paymentPage, paymentDonePage, deleteAccountPage, adHandler, page }) => {
         await expect(page).toHaveURL(Url.HOME_PAGE);
         await homePage.clickSignupLoginBtn();
         await loginPage.submitSignupForm();
@@ -48,7 +48,9 @@ test.describe('Test Case 15: Place Order: Register before Checkout', () => {
         await cartPage.clickProceedToCheckoutBtn();
         await expect(checkoutPage.getDeliveryAddress()).toBeVisible();
         await expect(checkoutPage.getOrderReview()).toBeVisible();
+        await adHandler.closeAdIfPresent();
         await checkoutPage.fillCommentAndPlaceOrder();
+        await expect(page).toHaveURL(Url.PAYMENT_PAGE);
         await paymentPage.submitPayment();
         await expect(paymentDonePage.getSuccessMessage()).toBeVisible();
         await paymentDonePage.clickDeleteAccountBtn();

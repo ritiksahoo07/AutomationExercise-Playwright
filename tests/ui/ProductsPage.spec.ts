@@ -4,10 +4,10 @@ import { expect, test } from "../../fixtures/Fixtures"
 
 test.describe('Test Case 8: Verify All Products and product detail page', () => {
 
-    test('Verify All Products and product detail page', async ({ homePage, productsPage, productDetailsPage, page }) => {
+    test('Verify All Products and product detail page', async ({ homePage, productsPage, productDetailsPage, adHandler, page }) => {
         await expect(page).toHaveURL(Url.HOME_PAGE);
         await homePage.clickProductBtn();
-        await homePage.closeAdIfPresent();
+        await adHandler.closeAdIfPresent();
         await expect(page).toHaveURL(Url.PRODUCTS_PAGE);
         await expect(productsPage.getProductsContainer()).toBeVisible();
         await productsPage.clickViewProduct();
@@ -23,10 +23,10 @@ test.describe('Test Case 8: Verify All Products and product detail page', () => 
 
 test.describe('Test Case 9: Search Product', () => {
     
-    test('Verify search product', async ({ homePage, productsPage, searchResultPage, page }) => {
+    test('Verify search product', async ({ homePage, productsPage, searchResultPage, adHandler, page }) => {
         await expect(page).toHaveURL(Url.HOME_PAGE);
         await homePage.clickProductBtn();
-        await homePage.closeAdIfPresent();
+        await adHandler.closeAdIfPresent();
         await expect(page).toHaveURL(Url.PRODUCTS_PAGE);
         await productsPage.searchProduct(TestData.SEARCH_PRODUCT);
         await expect(searchResultPage.getSearchedProductsHeading()).toBeVisible();

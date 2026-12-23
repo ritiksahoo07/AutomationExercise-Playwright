@@ -21,10 +21,6 @@ export class HomePage extends BasePage {
         return this.page.locator('a[href="/test_cases"]:not(.test_cases_list)');
     }
 
-    private adCloseBtn(): Locator {
-        return this.page.locator('[title="Advertisement"]').nth(1).contentFrame().locator('#dismiss-button-element');
-    }
-
     private productBtn(): Locator {
         return this.page.locator('.card_travel');
     }
@@ -125,16 +121,6 @@ export class HomePage extends BasePage {
 
     async clickProductBtn() {
         await this.productBtn().click();
-    }
-
-    async closeAdIfPresent() {
-        try{
-            await this.adCloseBtn().waitFor({ state: 'visible', timeout: 3000 });
-            await this.adCloseBtn().click();
-        }
-        catch {
-            console.log('Ad overlay did not appear within 3 seconds. Moving forward.');
-        }
     }
 
     async emailSubscription(email: string) {
