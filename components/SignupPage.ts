@@ -86,9 +86,11 @@ export class SignupPage extends BasePage {
     }
     
 
-    async submitRegistrationForm() {
+    async submitRegistrationForm(
+        password: string = TestData.PASSWORD
+    ) {
         await this.radioBtn().check();
-        await this.password().fill(TestData.PASSWORD);
+        await this.password().fill(password);
         await this.daysLocator().selectOption({value: TestData.DAY});
         await this.monthsLocator().selectOption({value: TestData.MONTH});
         await this.yearsLocator().selectOption({value: TestData.YEAR});

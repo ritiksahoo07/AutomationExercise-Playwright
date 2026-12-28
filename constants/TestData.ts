@@ -39,7 +39,7 @@ export const PaymentData = {
 export const LoginCredentials = {
     LOGIN_EMAIL: "sahu.rit@gmail.com",
     LOGIN_PASSWORD: "UserValid",
-    LOGIN_USERNAME: "tik hoo"
+    LOGIN_USERNAME: "sahu sh"
 }
 
 export const UpdatedUserData = {

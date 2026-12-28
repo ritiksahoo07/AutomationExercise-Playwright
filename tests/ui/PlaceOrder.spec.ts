@@ -62,10 +62,13 @@ test.describe('Test Case 15: Place Order: Register before Checkout', () => {
 test.describe('Test Case 16: Place Order: Login before Checkout', () => {
 
     test('Login before Checkout', async ({ homePage, loginPage, 
-        cartPage, checkoutPage, paymentPage, paymentDonePage, deleteAccountPage, page }) => {
+        cartPage, checkoutPage, paymentPage, paymentDonePage, deleteAccountPage, registeredUser, page }) => {
         await expect(page).toHaveURL(Url.HOME_PAGE);
         await homePage.clickSignupLoginBtn();
-        await loginPage.submitValidLoginForm();
+        await loginPage.submitValidLoginForm(
+            registeredUser.getEmail(),
+            registeredUser.getPassword()
+        );
         await expect(homePage.getUserLoggedInText(LoginCredentials.LOGIN_USERNAME)).toBeVisible();
         await homePage.addProductToCart('1');
         await homePage.clickCartBtn();

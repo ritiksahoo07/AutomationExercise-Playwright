@@ -1,4 +1,4 @@
-import { test as base } from "@playwright/test";
+import { test as base, expect } from "@playwright/test";
 import { HomePage } from "../components/HomePage";
 import { Url } from "../constants/Urls";
 import { LoginPage } from "../components/LoginPage";
@@ -16,6 +16,8 @@ import { PaymentDonePage } from "../components/PaymentDonePage";
 import { CategoryPage } from "../components/CategoryPage";
 import { BrandPage } from "../components/BrandPage";
 import { AdHandler } from "../utils/AdHandler";
+import { RegisteredUser } from "../utils/RegisteredUser";
+import { UserRegistration } from "../flows/UserRegistration";
 
 type myFixture = {
     homePage: HomePage;
@@ -34,6 +36,7 @@ type myFixture = {
     categoryPage: CategoryPage;
     brandPage: BrandPage;
     adHandler: AdHandler;
+    registeredUser: RegisteredUser;
 }
 
 export const test = base.extend<myFixture> ({
@@ -117,6 +120,25 @@ export const test = base.extend<myFixture> ({
     adHandler: async ({ page }, use) => {
         const adHandler = new AdHandler(page);
         await use(adHandler);
+    },
+
+    registeredUser: async ({ 
+        loginPage, signupPage, accountCreatedPage, homePage}, use) => {
+
+            const userRegistration = new UserRegistration(loginPage, signupPage);
+            const registeredUser = new RegisteredUser(userRegistration);
+
+            await homePage.clickSignupLoginBtn();
+            await registeredUser.register();
+
+            await expect(accountCreatedPage.getAccountCreatedHeading()).toBeVisible(); 
+            
+            await accountCreatedPage.clickContinueBtn();
+
+            await homePage.clickLogoutBtn();
+            await homePage.navigateTo(Url.HOME_PAGE);
+
+            await use(registeredUser);
     }
 })
 

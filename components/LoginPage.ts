@@ -67,7 +67,10 @@ export class LoginPage extends BasePage {
     }
 
 
-    async submitValidLoginForm(email: string, password: string) {
+    async submitValidLoginForm(
+        email: string = LoginCredentials.LOGIN_EMAIL,
+        password: string = LoginCredentials.LOGIN_PASSWORD
+    ) {
         await this.loginEmail().fill(email);
         await this.loginPassword().fill(password);
         await this.loginBtn().click();
